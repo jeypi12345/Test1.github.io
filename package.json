@@ -1,0 +1,24 @@
+{
+  "name": "grid-snake",
+  "version": "1.0.0",
+  "description": "Play Snake like it's 1999 in a 2020 way.",
+  "main": "src/index.html",
+  "repository": "git@github.com:jouni-kantola/grid-snake.git",
+  "author": "Jouni Kantola <jouni@kantola.se>",
+  "license": "MIT",
+  "devDependencies": {
+    "husky": "^6.0.0",
+    "lint-staged": "^10.5.4",
+    "prettier": "^2.2.1"
+  },
+  "scripts": {
+    "prepare": "husky install",
+    "start": "npx http-server ./src/ -c-1"
+  },
+  "lint-staged": {
+    "**/*": "prettier --write --ignore-unknown"
+  },
+  "dependencies": {
+    "http-server": "^0.12.3"
+  }
+}

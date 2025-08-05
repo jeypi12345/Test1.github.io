@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link href="./styles.css" rel="stylesheet" />
+    <link href="./manifest.json" rel="manifest" />
+    <link
+      href="./img/apple-touch-icon.png"
+      rel="apple-touch-icon"
+      sizes="180x180"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Play Snake like it's 1999 in a 2020 way. Play in vintage or hip game mode."
+    />
+    <meta name="theme-color" content="#daa942" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="./img/grid-snake-48x48.png"
+    />
+    <title>Grid Snake</title>
+  </head>
+
+  <body>
+    <div class="game">
+      <div class="setup">
+        <input
+          type="checkbox"
+          id="configuration-toggle"
+          class="configuration-toggle"
+          checked
+        />
+        <label for="configuration-toggle"></label>
+        <div class="configuration">
+          <div class="grid-size">
+            <label for="columns">columns</label>
+            <input
+              type="number"
+              name="columns"
+              id="columns"
+              min="5"
+              max="50"
+              value="25"
+            />
+
+            <label for="rows">rows</label>
+            <input
+              type="number"
+              name="rows"
+              id="rows"
+              min="5"
+              max="50"
+              value="10"
+            />
+          </div>
+          <div class="activation">
+            <input
+              type="radio"
+              id="vintage"
+              name="game-style"
+              value="vintage"
+            />
+            <label for="vintage">vintage</label>
+
+            <input
+              type="radio"
+              id="hip"
+              name="game-style"
+              value="hip"
+              checked
+            />
+            <label for="hip">hip</label>
+
+            <button id="start">start</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="level">1</div>
+      <div class="score">0</div>
+
+      <div class="grid"></div>
+    </div>
+    <div class="game-controls">
+      <button class="cross up">Up</button>
+      <button class="cross right">Right</button>
+      <button class="cross down">Down</button>
+      <button class="cross left">Left</button>
+      <div class="cross center">N/A</div>
+    </div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        (async function () {
+          const sw = navigator.serviceWorker;
+
+          try {
+            const registration = await sw.register("./sw.js", { scope: "./" });
+          } catch (error) {
+            console.error("Registration failed with " + error);
+          }
+        })();
+      }
+    </script>
+    <script src="./index.js"></script>
+  </body>
+</html>
